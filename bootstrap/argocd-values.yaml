@@ -14,6 +14,14 @@ configs:
     url: http://localhost:30080
     # Allow ArgoCD to manage resources in all namespaces
     application.resourceTrackingMethod: annotation
+    # API-key-only account for CI (ARGOCD_TOKEN): no UI login.
+    accounts.ci: apiKey
+  rbac:
+    # CI may read and sync Applications, nothing else.
+    policy.csv: |
+      p, role:ci, applications, get, */*, allow
+      p, role:ci, applications, sync, */*, allow
+      g, ci, role:ci
 
 # Disable dex (SSO) — not needed for a local demo
 dex:
