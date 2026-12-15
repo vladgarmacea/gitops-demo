@@ -7,7 +7,7 @@ spec:
   generators:
     - pullRequest:
         github:
-          owner: teerakarna
+          owner: vladgarmacea
           repo: service-demo
           # Create a fine-grained GitHub PAT with read access to service-demo
           # and store it as a Kubernetes secret named 'github-token' in argocd namespace:
@@ -23,7 +23,7 @@ spec:
     spec:
       project: default
       source:
-        repoURL: https://github.com/teerakarna/service-demo
+        repoURL: https://github.com/vladgarmacea/service-demo
         # Deploy the chart at the PR branch HEAD — not main.
         # This means the PR's version of the chart is what gets deployed.
         targetRevision: "{{head_sha}}"

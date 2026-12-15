@@ -8,13 +8,13 @@ metadata:
 spec:
   project: default
   sources:
-    - repoURL: https://github.com/teerakarna/service-demo
+    - repoURL: https://github.com/vladgarmacea/service-demo
       targetRevision: main
       path: chart/service-demo
       helm:
         valueFiles:
           - $gitops/values/prod/service-demo.yaml
-    - repoURL: https://github.com/teerakarna/gitops-demo
+    - repoURL: https://github.com/vladgarmacea/gitops-demo
       targetRevision: HEAD
       ref: gitops
   destination:
